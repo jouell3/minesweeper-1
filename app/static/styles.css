@@ -40,6 +40,12 @@ h1 {
     background-color: #555;
 }
 
+.cell.revealed {
+    background-color: #1a1a1a;
+    border-color: #333;
+    cursor: default;
+}
+
 button:last-of-type {
     margin-top: 20px;
     padding: 10px 30px;

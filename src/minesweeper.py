@@ -36,7 +36,7 @@ class Minesweeper:
         if (row, col) in self.mines:
             return "Game Over"
         self.revealed.add((row, col))
-        if self.board[row][col] == 0:
+        if self.board[row][col] == "":
             for dr in [-1, 0, 1]:
                 for dc in [-1, 0, 1]:
                     nr, nc = row + dr, col + dc
@@ -49,8 +49,11 @@ class Minesweeper:
         return "Continue"
 
     def get_board(self) -> list:
-        """Return the current state of the board."""
-        return self.board
+        """Return the current state of the board, masking unrevealed cells."""
+        return [
+            [self.board[r][c] if (r, c) in self.revealed else None for c in range(self.cols)]
+            for r in range(self.rows)
+        ]
 
     def is_winner(self) -> bool:
         """Check if the game has been won."""

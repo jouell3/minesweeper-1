@@ -29,9 +29,9 @@ cat > app/templates/index.html << 'EOF'
             board.forEach((row, r) => {
                 row.forEach((cell, c) => {
                     const btn = document.createElement('button');
-                    btn.className = 'cell';
-                    btn.textContent = cell === '' ? '' : cell;
-                    btn.onclick = () => reveal(r, c);
+                    btn.className = cell === null ? 'cell' : 'cell revealed';
+                    btn.textContent = cell === null ? '' : cell;
+                    btn.onclick = cell === null ? () => reveal(r, c) : null;
                     div.appendChild(btn);
                 });
                 div.appendChild(document.createElement('br'));
